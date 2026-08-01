@@ -49,7 +49,7 @@ Widget buildPickerDialog({
   if (coversScreen) {
     return Dialog.fullscreen(
         child: Padding(
-      padding: EdgeInsetsGeometry.symmetric(vertical: 20),
+      padding: EdgeInsetsGeometry.only(top: 20, bottom: 40),
       child: child,
     ));
   }
