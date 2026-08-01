@@ -3,6 +3,7 @@ import "dart:async";
 
 import "package:collection/collection.dart" show IterableExtension;
 import "package:country_utils/country_utils.dart";
+import "package:country_utils/src/widgets/dialog_layout.dart";
 import "package:country_utils/src/widgets/selection_multi_dialog.dart";
 import "package:flutter/material.dart";
 
@@ -40,7 +41,11 @@ class RTMCountriesPicker extends StatefulWidget {
   /// BoxDecoration for dialog
   final BoxDecoration? boxDecoration;
 
-  /// the size of the selection dialog
+  /// The size of the selection dialog.
+  ///
+  /// When null (default) the dialog keeps a compact, centered layout. When a
+  /// size is provided the dialog grows to that size, up to full screen when it
+  /// covers the whole screen (useful on mobile).
   final Size? dialogSize;
 
   /// Background color of selection dialog
@@ -338,33 +343,31 @@ class RTMCountriesPickerState extends State<RTMCountriesPicker> {
     unawaited(showDialog(
       barrierColor: widget.barrierColor ?? Colors.black.withAlpha(80),
       context: context,
-      builder: (context) => Center(
-        child: Container(
-          constraints: BoxConstraints(maxHeight: 500, maxWidth: 400),
-          child: Dialog(
-            child: RTMSelectionMultiDialog(
-              List.of(elements),
-              List.of(selectedItems),
-              List.of(favoriteElements),
-              showCountryOnly: widget.showCountryOnly,
-              emptySearchBuilder: widget.emptySearchBuilder,
-              searchDecoration: widget.searchDecoration,
-              searchStyle: widget.searchStyle,
-              textStyle: widget.dialogTextStyle,
-              selectedTextStyle: widget.selectedTextStyle,
-              boxDecoration: widget.boxDecoration,
-              showFlag: widget.showFlagDialog ?? widget.showFlag,
-              flagWidth: widget.flagWidth,
-              size: widget.dialogSize,
-              backgroundColor: widget.dialogBackgroundColor,
-              barrierColor: widget.barrierColor,
-              hideSearch: widget.hideSearch,
-              closeIcon: widget.closeIcon,
-              flagDecoration: widget.flagDecoration,
-              confirmButtonStyle: widget.confirmButtonStyle,
-              confirmationButtonContent: widget.confirmationButtonContent,
-            ),
-          ),
+      useSafeArea: useSafeAreaForDialog(widget.dialogSize),
+      builder: (context) => buildPickerDialog(
+        context: context,
+        dialogSize: widget.dialogSize,
+        child: RTMSelectionMultiDialog(
+          List.of(elements),
+          List.of(selectedItems),
+          List.of(favoriteElements),
+          showCountryOnly: widget.showCountryOnly,
+          emptySearchBuilder: widget.emptySearchBuilder,
+          searchDecoration: widget.searchDecoration,
+          searchStyle: widget.searchStyle,
+          textStyle: widget.dialogTextStyle,
+          selectedTextStyle: widget.selectedTextStyle,
+          boxDecoration: widget.boxDecoration,
+          showFlag: widget.showFlagDialog ?? widget.showFlag,
+          flagWidth: widget.flagWidth,
+          size: widget.dialogSize,
+          backgroundColor: widget.dialogBackgroundColor,
+          barrierColor: widget.barrierColor,
+          hideSearch: widget.hideSearch,
+          closeIcon: widget.closeIcon,
+          flagDecoration: widget.flagDecoration,
+          confirmButtonStyle: widget.confirmButtonStyle,
+          confirmationButtonContent: widget.confirmationButtonContent,
         ),
       ),
     ).then((e) {

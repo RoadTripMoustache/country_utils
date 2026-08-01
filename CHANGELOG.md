@@ -1,4 +1,9 @@
-## Unreleased
+## 0.5.1 - 31/07/2026
+### Fixed
+- fix: Honor `dialogSize` in `RTMCountryPicker` and `RTMCountriesPicker` so the
+  selection dialog can grow up to full screen on mobile. When `dialogSize` is
+  null (e.g. web) the compact centered layout is unchanged.
+
 ### Updated
 - ci: Bump library versions
 
