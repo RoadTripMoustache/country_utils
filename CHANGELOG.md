@@ -1,3 +1,7 @@
+## 0.5.2 - 01/08/2026
+### Fixed
+- fix: Fullscreen country picker display
+
 ## 0.5.1 - 31/07/2026
 ### Fixed
 - fix: Honor `dialogSize` in `RTMCountryPicker` and `RTMCountriesPicker` so the

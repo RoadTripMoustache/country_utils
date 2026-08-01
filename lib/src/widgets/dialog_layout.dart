@@ -47,7 +47,11 @@ Widget buildPickerDialog({
       dialogSize.height >= screenSize.height;
 
   if (coversScreen) {
-    return Dialog.fullscreen(child: child);
+    return Dialog.fullscreen(
+        child: Padding(
+      padding: EdgeInsetsGeometry.symmetric(vertical: 20),
+      child: child,
+    ));
   }
 
   return Dialog(
